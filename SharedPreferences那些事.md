@@ -12,8 +12,6 @@ Note: This class does not support use across multiple processes.
 
 注意：此类不支持跨多个过程中使用。
 
-哇，扎心….
-
 在使用SharedPreference 时，有一些模式：MODE_PRIVATE 私有模式，这是最常见的模式，一般情况下都使用该模式。 MODE_WORLD_READABLE,MODE_WORLD_WRITEABLE ，文件开放读写权限，不安全，已经被废弃了，google建议使用FileProvider共享文件。MODE_MULTI_PROCESS，跨进程模式，如果项目有多个进程使用同一个Preference，需要使用该模式，但是也已经废弃了。
 官方也做了解释： Android不保证该模式总是能正确的工作，建议使用ContentProvider替代。
 
@@ -26,9 +24,9 @@ Note: This class does not support use across multiple processes.
 其实出现这样的问题，可以采取一个原则：确保一个文件只有一个进程在读写操作
 
 **总结：**
-不要存放大的key和value！会引起界面卡、频繁GC、占用内存等等！
-毫不相关的配置项就不要丢在一起了！文件越大读取越慢，可以多存几个
-读取频繁的key和不易变动的key尽量不要放在一起，影响速度。
-不要乱edit和apply，尽量批量修改一次提交！
-尽量不要存放JSON和HTML！
-不要用这东西进行跨进程操作！！！
+1. 不要存放大的key和value！会引起界面卡、频繁GC、占用内存等等！
+2. 毫不相关的配置项就不要丢在一起了！文件越大读取越慢，可以多存几个
+3. 读取频繁的key和不易变动的key尽量不要放在一起，影响速度。
+4. 不要乱edit和apply，尽量批量修改一次提交！
+5. 尽量不要存放JSON和HTML！
+6. 不要用这东西进行跨进程操作！！！
