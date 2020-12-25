@@ -42,3 +42,24 @@
         client.setSocketFactory(factory);
     }
 ```
+4. 使用中报错
+> E/AndroidRuntime( 4058): java.lang.NoSuchMethodError: No virtual method setEndpointIdentificationAlgorithm(Ljava/lang/String;)V in class Ljavax/net/ssl/SSLParameters; or its super classes (declaration of 'javax.net.ssl.SSLParameters' appears in /system/framework/core-libart.jar)
+> E/AndroidRuntime( 4058):        at org.java_websocket.a.b.a(WebSocketClient.java:528)
+> E/AndroidRuntime( 4058):        at org.java_websocket.a.b.run(WebSocketClient.java:475)
+> E/AndroidRuntime( 4058):        at java.lang.Thread.run(Thread.java:818)
+  解决方式：
+``` /**
+     * If you want to target Android API lower 24, you should do the following:
+     * Override protected void onSetSSLParameters(SSLParameters sslParameters) to not call
+     * setEndpointIdentificationAlgorithm()
+     * @param sslParameters sslParameters
+     */
+    @Override
+    protected void onSetSSLParameters(SSLParameters sslParameters) {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
+                super.onSetSSLParameters(sslParameters);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    } ```
