@@ -6,14 +6,13 @@
    安卓6.0之后，亲测直接正常使用没有问题。
    在安卓6.0之前，使用wss一定要添加认证，在connect之前调用。为了保险起见，建议wss都添加。
 
-      private void initWssConfig(){
+   private void initWssConfig(){
         SSLContext sslContext = null;
         try {
             sslContext = SSLContext.getInstance("TLS");
         } catch (NoSuchAlgorithmException e) {
             e.printStackTrace();
         }
-
         try {
             assert sslContext != null;
             sslContext.init(null, new TrustManager[]{
