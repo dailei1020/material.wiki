@@ -5,7 +5,8 @@
 3. 使用wss崩溃的问题。
    安卓6.0之后，亲测直接正常使用没有问题。
    在安卓6.0之前，使用wss一定要添加认证，在connect之前调用。为了保险起见，建议wss都添加。
-  `private void initWssConfig(){
+`111111111111111111111111`
+  private void initWssConfig(){
         AdLog.d(TAG,"== initWssConfig ==");
         SSLContext sslContext = null;
         try {
@@ -41,4 +42,4 @@
         }
         SSLSocketFactory factory = sslContext.getSocketFactory();
         client.setSocketFactory(factory);
-    }`
+    }
