@@ -37,4 +37,4 @@
     override fun onTrimMemory(level: Int) {
         Log.d(tag,"AService onTrimMemory")
         super.onTrimMemory(level)
-    }```
+    }
