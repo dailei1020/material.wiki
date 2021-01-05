@@ -1,6 +1,6 @@
 #生命周期介绍
 1. 创建AService
-`class AService : Service() {
+```class AService : Service() {
     private val tag = "dl"
 
     override fun onBind(intent: Intent): IBinder? {
@@ -37,4 +37,4 @@
     override fun onTrimMemory(level: Int) {
         Log.d(tag,"AService onTrimMemory")
         super.onTrimMemory(level)
-    }`
+    }```
